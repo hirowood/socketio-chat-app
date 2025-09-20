@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <div class="container">
+        <!-- ログインフォーム -->
+        <div id="login-form">
+            <h1>Socket.IO チャットルーム</h1>
+            <div class="form-group">
+                <label for="username">ユーザー名</label>
+                <input type="text" id="username" placeholder="ユーザー名を入力">
+            </div>
+            <div class="form-group">
+                <label for="room">ルーム名</label>
+                <input type="text" id="room" placeholder="ルーム名を入力" value="general">
+            </div>
+            <button onclick="joinChat()">チャットに参加</button>
+        </div>
+
+        <!-- チャットコンテナ -->
+        <div id="chat-container">
+            <div class="chat-header">
+                <div>
+                    <strong id="room-name"></strong>
+                    <span id="connection-status"></span>
+                </div>
+                <button onclick="leaveChat()">退室</button>
+            </div>
+            
+            <div class="chat-main">
+                <div id="messages"></div>
+                <div id="users-panel">
+                    <h3>オンラインユーザー</h3>
+                    <div id="users-list"></div>
+                </div>
+            </div>
+
+            <div id="typing-indicator"></div>
+            
+            <div class="input-area">
+                <input type="text" id="message-input" placeholder="メッセージを入力..." onkeypress="handleKeyPress(event)">
+                <button onclick="sendMessage()">送信</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="chat.js"></script>
+</body>
+</html>
